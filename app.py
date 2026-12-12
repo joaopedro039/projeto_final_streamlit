@@ -73,11 +73,31 @@ PRECOS_SERVICOS = {
     "Vacinação": 60.0,
 }
 
-st.sidebar.title("🐾 Ibiapaba Petshop")
-pagina = st.sidebar.radio(
-    "Navegação",
-    ["Cadastro", "Agendamento", "Estoque", "Produtos", "Relatório"],
-)
+if "pagina" not in st.session_state:
+    st.session_state.pagina = "Cadastro"
+
+opcoes = [
+    ("Cadastro", "Cadastro"),
+    ("Agendamento", "Agendamento"),
+    ("Estoque", "Estoque"),
+    ("Produtos", "Produtos"),
+    ("Relatório", "Relatório"),
+]
+
+with st.sidebar:
+    st.title("🐾 Ibiapaba Petshop")
+    for rotulo, chave in opcoes:
+        ativa = st.session_state.pagina == chave
+        if st.button(
+            rotulo,
+            key=f"nav_{chave}",
+            use_container_width=True,
+            type="primary" if ativa else "secondary",
+        ):
+            st.session_state.pagina = chave
+            st.rerun()
+
+pagina = st.session_state.pagina
 
 if pagina == "Cadastro":
     st.title("Cadastro de Clientes e Pets")
@@ -259,8 +279,6 @@ elif pagina == "Estoque":
                 salvar_csv(ARQUIVO_PRODUTOS, st.session_state.produtos)
                 avisar(f"'{escolha}' atualizado. Estoque: {p['estoque']}")
                 st.rerun()
-            
-
 
     st.subheader("produtos em estoque")
     if len(st.session_state.produtos) > 0:

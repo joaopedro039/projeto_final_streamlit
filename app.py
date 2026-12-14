@@ -85,7 +85,7 @@ opcoes = [
 ]
 
 with st.sidebar:
-    st.title("🐾 Ibiapaba Petshop")
+    st.title("Ibiapaba Petshop")
     for rotulo, chave in opcoes:
         ativa = st.session_state.pagina == chave
         if st.button(
